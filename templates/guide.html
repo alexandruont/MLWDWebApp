@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOLO Online Detection</title>
+    <!--framework for ui: bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+</head>
+<body class="bg-light">
+    {% include 'navbar.html' %} <!-- jinja -->
+    <div class="container pt-4">
+        <h2 class="text-center mb-4">Guide for a better understanding of how to use the app's functionalities.</h2>
+        <div class="text-center">
+            <ol class="fs-5 d-inline-block text-start">
+                <li>Navigate to the <strong>Upload</strong> section.</li>
+                <li>Click the <strong>'Choose File'</strong> button and select one or more images.</li>
+                <li>Select a <strong>Model</strong> from the 3 available.</li>
+                <li>Click the <strong>'Upload and Detect'</strong> button.</li>
+                <li>Once uploaded the app runs a YOLO model on the selected image.</li>
+                <li>The detected image will appear below the buttons in the <strong>Upload</strong> section.</li>
+            </ol>
+        </div>
+        <h5 class="text-center mt-3 mb-2">Accepted inputs are: <strong>'.png'</strong>, <strong>'.jpg'</strong> and <strong>'.jpeg'</strong></h5>
+        <h5 class="text-start mt-2 mb-5">Nano and Medium models are suitable for general object detection, while the License Plate model is specialized for license plate recognition</h5>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h4>Image Uploaded (Nano and Medium):</h4>
+                <img src="{{ url_for('static', filename='exampleinput.jpg') }}" class="img-fluid rounded border">
+            </div>
+            <div class="col-md-6">
+                <h4>Image Detection:</h4>
+                <img src="{{ url_for('static', filename='exampledetect.jpg') }}" class="img-fluid rounded border">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mt-5 mb-4">
+                <h4>Image Uploaded (License Plate):</h4>
+                <img src="{{ url_for('static', filename='exampleinputlp.jpg') }}" class="img-fluid rounded border">
+            </div>
+            <div class="col-md-6 mt-5">
+                <h4>Image Detection:</h4>
+                <img src="{{ url_for('static', filename='exampledetectlp.jpg') }}" class="img-fluid rounded border">
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+</body>
+</html>
